@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LayersIcon, SparklesIcon } from 'lucide-react';
+import { GlobeIcon, LayersIcon, SparklesIcon } from 'lucide-react';
 import { apiPage } from '@/lib/api';
 import { ago, count, money, percent } from '@/lib/format';
 import { PageHeader } from '@/components/page-header';
@@ -41,6 +41,12 @@ export default async function PlatformPage() {
           <Link href="/platform/models">
             <SparklesIcon />
             Models
+          </Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/platform/domains">
+            <GlobeIcon />
+            Domain prices
           </Link>
         </Button>
       </PageHeader>
