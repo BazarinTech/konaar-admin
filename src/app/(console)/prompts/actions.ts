@@ -16,7 +16,7 @@ export interface PromptEntry {
     id: string;
     kind: PromptKind | null;
     status: string | null;
-    creditsSpent: string;
+    creditsSpent: number;
     errorCode: string | null;
   } | null;
 }

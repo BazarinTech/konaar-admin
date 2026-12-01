@@ -52,7 +52,7 @@ export function PromptFeed({
                 <p className="line-clamp-6 text-sm break-words whitespace-pre-wrap">{entry.prompt}</p>
                 {entry.run ? (
                   <p className="text-muted-foreground text-xs">
-                    {entry.run.creditsSpent} credits
+                    {credits(entry.run.creditsSpent)} credits
                     {entry.run.errorCode ? ` · ${entry.run.errorCode}` : ''}
                     <span className="ml-2 font-mono">{entry.run.id}</span>
                   </p>
@@ -72,4 +72,18 @@ export function PromptFeed({
       />
     </>
   );
+}
+
+/**
+ * Credits as text. Tolerates the older object form ({ balance }) so the page
+ * survives a console deployed before the API it reads.
+ */
+function credits(value: unknown): string {
+  const n =
+    typeof value === 'number'
+      ? value
+      : typeof value === 'object' && value !== null && 'balance' in value
+        ? Number((value as { balance: unknown }).balance)
+        : Number(value);
+  return Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—';
 }
