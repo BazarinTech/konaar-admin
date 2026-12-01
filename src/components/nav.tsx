@@ -20,6 +20,7 @@ import {
   MegaphoneIcon,
   MailIcon,
   SmartphoneIcon,
+  MessagesSquareIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -55,6 +56,13 @@ export const NAV = [
     href: '/platform',
     label: 'Platform',
     icon: SlidersHorizontalIcon,
+    role: 'platform',
+  },
+  {
+    href: '/prompts',
+    label: 'Prompts',
+    icon: MessagesSquareIcon,
+    // What people ask the builder, refusals included: the AI area's to watch.
     role: 'platform',
   },
   {
