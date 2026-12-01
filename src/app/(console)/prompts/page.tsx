@@ -6,7 +6,8 @@ import { Empty } from '@/components/empty';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { promptQuery, type PromptKind, type PromptPage } from './actions';
+import type { PromptKind, PromptPage } from './actions';
+import { promptQuery } from './query';
 import { PromptFeed } from './prompt-feed';
 
 export const metadata = { title: 'Prompts — Konaar Console' };

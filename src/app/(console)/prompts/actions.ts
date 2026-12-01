@@ -1,6 +1,7 @@
 'use server';
 
 import { api } from '@/lib/api';
+import { promptQuery } from './query';
 
 export type PromptKind = 'build' | 'plan' | 'chat' | 'refused';
 
@@ -24,16 +25,6 @@ export interface PromptPage {
   data: PromptEntry[];
   pageInfo: { nextCursor: string | null; hasMore: boolean };
   summary: Record<PromptKind, number>;
-}
-
-/** The filters a page was loaded with, carried into "Load more". */
-export function promptQuery(filters: { q?: string; kind?: string }, cursor?: string) {
-  const params = new URLSearchParams();
-  if (filters.q) params.set('q', filters.q);
-  if (filters.kind) params.set('kind', filters.kind);
-  if (cursor) params.set('cursor', cursor);
-  const s = params.toString();
-  return `/admin/ai/prompts${s ? `?${s}` : ''}`;
 }
 
 export async function loadPrompts(
