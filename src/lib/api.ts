@@ -1,7 +1,26 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export const TOKEN_COOKIE = 'konar_admin_session';
+
+/**
+ * The administrator's own address, for the API's audit log and sign-in limits.
+ *
+ * Every call here comes from this server, so without it the API would record
+ * the console's address for everyone. Sent with the shared secret that lets
+ * the API believe it; without the secret configured, nothing is sent.
+ */
+async function forwardedFor(): Promise<Record<string, string>> {
+  const secret = process.env.ADMIN_CONSOLE_PROXY_SECRET;
+  if (!secret) return {};
+  const h = await headers();
+  // The address our own proxy saw: X-Real-IP, or the last X-Forwarded-For hop
+  // (the one it appended). Earlier hops are whatever the browser claimed.
+  const real = h.get('x-real-ip')?.trim();
+  const hops = (h.get('x-forwarded-for') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  const ip = real || hops.at(-1);
+  return ip ? { 'x-konaar-client-ip': ip, 'x-konaar-console-key': secret } : {};
+}
 
 function base(): string {
   const url = process.env.KONAR_API_URL;
@@ -42,6 +61,7 @@ export async function api<T>(
     headers: {
       'content-type': 'application/json',
       ...(token ? { authorization: `Bearer ${token}` } : {}),
+      ...(await forwardedFor()),
       ...rest.headers,
     },
     // Admin screens are about what is true now; nothing here is cacheable.
